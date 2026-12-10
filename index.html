@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Math Master — DTM Preparation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" onclick="showPage('dashboard')">
+        <span class="brand-mark">M</span>
+        <span>Math<span class="brand-light">Master</span><small>DTM PREPARATION</small></span>
+      </a>
+
+      <div class="side-label" data-i18n="workspace">ISH MAYDONI</div>
+      <nav class="nav-menu">
+        <button class="nav-item active" data-page="dashboard" onclick="showPage('dashboard')"><span>⌂</span><b data-i18n="dashboard">Bosh sahifa</b></button>
+        <button class="nav-item" data-page="lessons" onclick="showPage('lessons')"><span>▤</span><b data-i18n="lessons">Mavzular</b></button>
+        <button class="nav-item" data-page="practice" onclick="showPage('practice')"><span>◈</span><b data-i18n="practice">Test ishlash</b></button>
+        <button class="nav-item" data-page="exam" onclick="showPage('exam')"><span>◷</span><b data-i18n="exam">DTM imtihoni</b></button>
+        <button class="nav-item" data-page="results" onclick="showPage('results')"><span>▥</span><b data-i18n="results">Natijalar</b></button>
+      </nav>
+
+      <div class="side-label second-label" data-i18n="personal">SHAXSIY</div>
+      <nav class="nav-menu">
+        <button class="nav-item" data-page="settings" onclick="showPage('settings')"><span>⚙</span><b data-i18n="settings">Sozlamalar</b></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="upgrade-card">
+          <div class="upgrade-icon">✦</div>
+          <strong data-i18n="ready">Maqsadingizga yaqinlashing!</strong>
+          <p data-i18n="readyDesc">Har kuni mashq qiling va natijangizni oshiring.</p>
+          <button onclick="showPage('practice')" data-i18n="startNow">Boshlash →</button>
+        </div>
+        <div class="profile">
+          <div class="avatar">S</div>
+          <div><strong data-i18n="student">O‘quvchi</strong><small data-i18n="freePlan">Bepul tarif</small></div>
+          <span class="profile-dots">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+        <div class="breadcrumb"><span>Math Master</span><i>/</i><b id="pageTitle">Bosh sahifa</b></div>
+        <div class="top-actions">
+          <select id="languageSelect" aria-label="Language">
+            <option value="uz">🇺🇿 UZ</option>
+            <option value="ru">🇷🇺 RU</option>
+            <option value="en">🇬🇧 EN</option>
+          </select>
+          <button class="icon-button" id="themeToggle" title="Theme">☾</button>
+          <div class="top-avatar">S</div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="page active" id="dashboard">
+          <div class="welcome-row">
+            <div>
+              <div class="eyebrow"><span class="live-dot"></span><span data-i18n="learningSpace">SIZNING O‘QUV MAYDONINGIZ</span></div>
+              <h1 data-i18n="welcome">Salom, bilimdon! 👋</h1>
+              <p class="muted" data-i18n="welcomeDesc">Bugun yangi bilimlar sari yana bir qadam tashlang.</p>
+            </div>
+            <button class="primary-btn" onclick="showPage('practice')"><span>＋</span><span data-i18n="newTest">Yangi test</span></button>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-content">
+              <span class="hero-tag" data-i18n="yourGoal">SIZNING MAQSADINGIZ</span>
+              <h2 data-i18n="heroTitle">Matematikani<br>mukammal o‘rganing.</h2>
+              <p data-i18n="heroDesc">Muntazam mashq, aniq tahlil va samarali tayyorgarlik bilan maqsadingizga erishing.</p>
+              <button class="hero-btn" onclick="showPage('lessons')"><span data-i18n="exploreLessons">Mavzularni ko‘rish</span> <b>↗</b></button>
+            </div>
+            <div class="math-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+              <div class="math-symbol symbol-a">∑</div><div class="math-symbol symbol-b">π</div>
+              <div class="math-symbol symbol-c">√x</div><div class="math-symbol symbol-d">∞</div>
+              <div class="math-core">M<span>²</span></div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-top"><span data-i18n="testsDone">Ishlangan testlar</span><span class="stat-icon purple">▤</span></div><strong id="testsCount">0</strong><small data-i18n="totalTests">Jami testlar</small></div>
+            <div class="stat-card"><div class="stat-top"><span data-i18n="accuracy">Aniqlik darajasi</span><span class="stat-icon green">◉</span></div><strong id="accuracyValue">0%</strong><small data-i18n="correctAnswers">To‘g‘ri javoblar</small></div>
+            <div class="stat-card"><div class="stat-top"><span data-i18n="studyTime">O‘qish vaqti</span><span class="stat-icon orange">◷</span></div><strong id="studyTimeValue">0</strong><small data-i18n="minutes">Daqiqa</small></div>
+            <div class="stat-card"><div class="stat-top"><span data-i18n="bestScore">Eng yaxshi natija</span><span class="stat-icon blue">♛</span></div><strong id="bestScore">0%</strong><small data-i18n="personalRecord">Shaxsiy rekord</small></div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="panel">
+              <div class="panel-heading"><div><h3 data-i18n="quickStart">Tezkor boshlash</h3><p data-i18n="quickDesc">O‘zingizga mos mashg‘ulotni tanlang.</p></div></div>
+              <div class="quick-list">
+                <button class="quick-item" onclick="showPage('lessons')"><span class="quick-icon purple">▤</span><span><b data-i18n="topicLearning">Mavzularni o‘rganish</b><small data-i18n="topicLearningDesc">Nazariya va formulalar</small></span><i>→</i></button>
+                <button class="quick-item" onclick="showPage('practice')"><span class="quick-icon green">◈</span><span><b data-i18n="solveTests">Testlarni yechish</b><small data-i18n="solveTestsDesc">Bilimingizni sinab ko‘ring</small></span><i>→</i></button>
+                <button class="quick-item" onclick="showPage('exam')"><span class="quick-icon orange">◷</span><span><b data-i18n="mockExam">Sinov imtihoni</b><small data-i18n="mockExamDesc">Vaqt bilan ishlash</small></span><i>→</i></button>
+              </div>
+            </div>
+            <div class="panel progress-panel">
+              <div class="panel-heading"><div><h3 data-i18n="weeklyProgress">Haftalik faollik</h3><p data-i18n="weeklyDesc">Testlardagi natijalaringiz</p></div><span class="mini-badge">7 days</span></div>
+              <div class="chart" id="weeklyChart">
+                <div class="chart-column"><span style="height:22%"></span><small data-i18n="mon">Du</small></div>
+                <div class="chart-column"><span style="height:48%"></span><small data-i18n="tue">Se</small></div>
+                <div class="chart-column"><span style="height:35%"></span><small data-i18n="wed">Ch</small></div>
+                <div class="chart-column"><span style="height:75%"></span><small data-i18n="thu">Pa</small></div>
+                <div class="chart-column"><span style="height:55%"></span><small data-i18n="fri">Ju</small></div>
+                <div class="chart-column"><span style="height:88%"></span><small data-i18n="sat">Sh</small></div>
+                <div class="chart-column"><span style="height:30%"></span><small data-i18n="sun">Ya</small></div>
+              </div>
+              <div class="chart-footer"><span><i class="chart-dot"></i><span data-i18n="activity">Faollik</span></span><b data-i18n="keepGoing">Davom eting!</b></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="lessons">
+          <div class="page-heading"><div><span class="eyebrow" data-i18n="studyLibrary">BILIMLAR KUTUBXONASI</span><h1 data-i18n="allTopics">Matematika mavzulari</h1><p class="muted" data-i18n="topicsDesc">Mavzuni tanlang va o‘rganishni boshlang.</p></div></div>
+          <div class="search-row"><input id="lessonSearch" type="search" placeholder="Mavzuni qidirish..." data-i18n-placeholder="searchTopic"><span>⌕</span></div>
+          <div class="lesson-grid" id="lessonGrid"></div>
+        </section>
+
+        <section class="page" id="practice">
+          <div class="page-heading"><div><span class="eyebrow" data-i18n="practiceZone">MASHQ MAYDONI</span><h1 data-i18n="practiceTitle">Test ishlash</h1><p class="muted" data-i18n="practiceDesc">Bilimingizni tekshiring va xatolaringiz ustida ishlang.</p></div></div>
+          <div class="test-setup panel" id="testSetup">
+            <div class="setup-icon">✎</div><h2 data-i18n="readyForTest">Testga tayyormisiz?</h2><p data-i18n="chooseTest">Test savollari sonini tanlang va boshlang.</p>
+            <div class="test-options"><button class="test-option selected" data-count="5">5 <small data-i18n="questions">savol</small></button><button class="test-option" data-count="10">10 <small data-i18n="questions">savol</small></button><button class="test-option" data-count="15">15 <small data-i18n="questions">savol</small></button></div>
+            <button class="primary-btn wide" onclick="startTest(false)" data-i18n="startTest">Testni boshlash →</button>
+            <small class="demo-note" data-i18n="demoNote">Namuna savollar. Kitobdagi savollar uchun “Matematika Master” sahifalarini yuklang.</small>
+          </div>
+          <div class="quiz-panel panel hidden" id="quizPanel">
+            <div class="quiz-top"><span id="questionCounter">1 / 5</span><span id="quizTimer">00:00</span></div>
+            <div class="progress-track"><span id="questionProgress"></span></div>
+            <div id="questionArea"></div>
+            <div class="quiz-actions"><button class="secondary-btn" id="prevQuestion" onclick="moveQuestion(-1)" data-i18n="previous">← Oldingi</button><button class="primary-btn" id="nextQuestion" onclick="moveQuestion(1)" data-i18n="next">Keyingi →</button></div>
+          </div>
+          <div class="result-panel panel hidden" id="resultPanel"></div>
+        </section>
+
+        <section class="page" id="exam">
+          <div class="page-heading"><div><span class="eyebrow" data-i18n="examMode">IMTIHON REJIMI</span><h1 data-i18n="examTitle">DTM sinov imtihoni</h1><p class="muted" data-i18n="examDesc">Haqiqiy imtihon muhitiga o‘xshash sharoitda mashq qiling.</p></div></div>
+          <div class="exam-banner"><div><span class="hero-tag" data-i18n="challenge">O‘ZINGIZNI SINANG</span><h2 data-i18n="examBannerTitle">Katta maqsadlar<br>katta tayyorgarlikdan boshlanadi.</h2><p data-i18n="examBannerDesc">Taymer bilan test ishlang va yakuniy natijangizni ko‘ring.</p></div><div class="exam-clock">⏱</div></div>
+          <div class="exam-info-grid">
+            <div class="panel exam-info"><span class="quick-icon purple">▤</span><b>20</b><small data-i18n="examQuestions">Savollar soni</small></div>
+            <div class="panel exam-info"><span class="quick-icon orange">◷</span><b>30 min</b><small data-i18n="examDuration">Ajratilgan vaqt</small></div>
+            <div class="panel exam-info"><span class="quick-icon green">✓</span><b>100%</b><small data-i18n="examReview">Natija tahlili</small></div>
+          </div>
+          <div class="panel exam-start"><div><h3 data-i18n="examReady">Imtihonni boshlashga tayyormisiz?</h3><p data-i18n="examReadyDesc">Boshlash tugmasini bosing. Vaqt orqaga sanashni boshlaydi.</p></div><button class="primary-btn" onclick="startTest(true)" data-i18n="startExam">Imtihonni boshlash →</button></div>
+        </section>
+
+        <section class="page" id="results">
+          <div class="page-heading"><div><span class="eyebrow" data-i18n="yourStatistics">SIZNING STATISTIKANGIZ</span><h1 data-i18n="resultsTitle">Natijalar va tahlil</h1><p class="muted" data-i18n="resultsDesc">O‘z rivojlanishingizni kuzatib boring.</p></div></div>
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-top"><span data-i18n="testsDone">Ishlangan testlar</span><span class="stat-icon purple">▤</span></div><strong id="resultTests">0</strong></div>
+            <div class="stat-card"><div class="stat-top"><span data-i18n="accuracy">Aniqlik darajasi</span><span class="stat-icon green">◉</span></div><strong id="resultAccuracy">0%</strong></div>
+            <div class="stat-card"><div class="stat-top"><span data-i18n="bestScore">Eng yaxshi natija</span><span class="stat-icon blue">♛</span></div><strong id="resultBest">0%</strong></div>
+          </div>
+          <div class="panel history-panel"><div class="panel-heading"><div><h3 data-i18n="testHistory">Testlar tarixi</h3><p data-i18n="historyDesc">Oxirgi ishlangan testlaringiz</p></div></div><div id="historyList" class="history-list"></div></div>
+        </section>
+
+        <section class="page" id="settings">
+          <div class="page-heading"><div><span class="eyebrow" data-i18n="preferences">SOZLAMALAR</span><h1 data-i18n="settingsTitle">Shaxsiy sozlamalar</h1><p class="muted" data-i18n="settingsDesc">Platformani o‘zingizga moslang.</p></div></div>
+          <div class="panel settings-panel">
+            <div class="setting-row"><div><b data-i18n="language">Til</b><small data-i18n="languageDesc">Platforma tilini tanlang</small></div><select id="languageSelectSettings"><option value="uz">🇺🇿 O‘zbekcha</option><option value="ru">🇷🇺 Русский</option><option value="en">🇬🇧 English</option></select></div>
+            <div class="setting-row"><div><b data-i18n="appearance">Ko‘rinish</b><small data-i18n="appearanceDesc">Kunduzgi yoki tungi rejim</small></div><button class="secondary-btn" id="themeToggleSettings">☾ <span data-i18n="changeTheme">Rejimni almashtirish</span></button></div>
+            <div class="setting-row"><div><b data-i18n="resetData">Ma’lumotlarni tozalash</b><small data-i18n="resetDesc">Test tarixi va statistikani o‘chirish</small></div><button class="danger-btn" onclick="resetData()" data-i18n="clear">Tozalash</button></div>
+          </div>
+        </section>
+
+        <footer class="footer"><span>© 2026 Math Master</span><span data-i18n="footerText">Bilim — eng katta sarmoya.</span></footer>
+      </div>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
